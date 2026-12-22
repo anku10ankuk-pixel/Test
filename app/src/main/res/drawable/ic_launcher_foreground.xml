@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Nitro flames -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M46,79 L49,95 L52,79 Z M56,79 L59,95 L62,79 Z" />
+    <path
+        android:fillColor="#FB923C"
+        android:pathData="M47.5,79 L49,89 L50.5,79 Z M57.5,79 L59,89 L60.5,79 Z" />
+    <!-- Tires -->
+    <path
+        android:fillColor="#020617"
+        android:pathData="M34,34h6v12h-6zM68,34h6v12h-6zM34,61h6v12h-6zM68,61h6v12h-6z" />
+    <!-- Car dark base -->
+    <path
+        android:fillColor="#991B1B"
+        android:pathData="M45,23 L63,23 Q70,23 70,30 L70,75 Q70,81 63,81 L45,81 Q38,81 38,75 L38,30 Q38,23 45,23 Z" />
+    <!-- Car bright crimson body -->
+    <path
+        android:fillColor="#EF4444"
+        android:pathData="M46,25 L62,25 Q68,25 68,31 L68,74 Q68,78 62,78 L46,78 Q40,78 40,74 L40,31 Q40,25 46,25 Z" />
+    <!-- Twin white racing stripes -->
+    <path
+        android:fillColor="#F8FAFC"
+        android:pathData="M49,25h3.5v53h-3.5zM55.5,25h3.5v53h-3.5z" />
+    <!-- Windshield -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M43,39 L65,39 Q66,39 66,41 L64,51 Q64,52 62,52 L46,52 Q44,52 44,51 L42,41 Q42,39 43,39 Z" />
+    <!-- Roof -->
+    <path
+        android:fillColor="#B91C1C"
+        android:pathData="M44,52h20v12h-20z" />
+    <path
+        android:fillColor="#EF4444"
+        android:pathData="M46,54h16v8h-16z" />
+    <!-- Rear glass -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M45,65h18v6h-18z" />
+    <!-- Spoiler -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M37,74h34v5h-34z" />
+    <path
+        android:fillColor="#FB923C"
+        android:pathData="M39,75.5h30v2h-30z" />
+    <!-- Headlights -->
+    <path
+        android:fillColor="#FEF9C3"
+        android:pathData="M42,25h7v3.5h-7zM59,25h7v3.5h-7z" />
+</vector>
