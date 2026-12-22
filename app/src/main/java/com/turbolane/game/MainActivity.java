@@ -3,6 +3,7 @@ package com.turbolane.game;
 import android.app.Activity;
 import android.os.Build;
 import android.os.Bundle;
+import android.view.DisplayCutout;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
@@ -23,6 +24,28 @@ public final class MainActivity extends Activity {
 
         gameView = new GameView(this, saveData, soundEngine);
         setContentView(gameView);
+
+        gameView.setOnApplyWindowInsetsListener((v, insets) -> {
+            int top = 0;
+            int bottom = 0;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                DisplayCutout cutout = insets.getDisplayCutout();
+                if (cutout != null) {
+                    top = Math.max(top, cutout.getSafeInsetTop());
+                    bottom = Math.max(bottom, cutout.getSafeInsetBottom());
+                }
+            }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                top = Math.max(top, insets.getInsets(WindowInsets.Type.systemBars()).top);
+                bottom = Math.max(bottom, insets.getInsets(WindowInsets.Type.systemBars()).bottom);
+            } else {
+                top = Math.max(top, insets.getSystemWindowInsetTop());
+                bottom = Math.max(bottom, insets.getSystemWindowInsetBottom());
+            }
+            gameView.setSafeInsets(top, bottom);
+            return insets;
+        });
+
         hideSystemBars();
     }
 

@@ -4,13 +4,6 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Nitro flames -->
-    <path
-        android:fillColor="#38BDF8"
-        android:pathData="M46,79 L49,95 L52,79 Z M56,79 L59,95 L62,79 Z" />
-    <path
-        android:fillColor="#FB923C"
-        android:pathData="M47.5,79 L49,89 L50.5,79 Z M57.5,79 L59,89 L60.5,79 Z" />
     <!-- Tires -->
     <path
         android:fillColor="#020617"
@@ -18,37 +11,37 @@
     <!-- Car dark base -->
     <path
         android:fillColor="#991B1B"
-        android:pathData="M45,23 L63,23 Q70,23 70,30 L70,75 Q70,81 63,81 L45,81 Q38,81 38,75 L38,30 Q38,23 45,23 Z" />
+        android:pathData="M45,23 L63,23 Q70,23 70,30 L70,77 Q70,83 63,83 L45,83 Q38,83 38,77 L38,30 Q38,23 45,23 Z" />
     <!-- Car bright crimson body -->
     <path
         android:fillColor="#EF4444"
-        android:pathData="M46,25 L62,25 Q68,25 68,31 L68,74 Q68,78 62,78 L46,78 Q40,78 40,74 L40,31 Q40,25 46,25 Z" />
+        android:pathData="M46,25 L62,25 Q68,25 68,31 L68,76 Q68,80 62,80 L46,80 Q40,80 40,76 L40,31 Q40,25 46,25 Z" />
     <!-- Twin white racing stripes -->
     <path
         android:fillColor="#F8FAFC"
-        android:pathData="M49,25h3.5v53h-3.5zM55.5,25h3.5v53h-3.5z" />
+        android:pathData="M49,25h3.5v55h-3.5zM55.5,25h3.5v55h-3.5z" />
     <!-- Windshield -->
     <path
         android:fillColor="#0F172A"
-        android:pathData="M43,39 L65,39 Q66,39 66,41 L64,51 Q64,52 62,52 L46,52 Q44,52 44,51 L42,41 Q42,39 43,39 Z" />
+        android:pathData="M43,40 L65,40 Q66,40 66,42 L64,52 Q64,53 62,53 L46,53 Q44,53 44,52 L42,42 Q42,40 43,40 Z" />
     <!-- Roof -->
     <path
         android:fillColor="#B91C1C"
-        android:pathData="M44,52h20v12h-20z" />
+        android:pathData="M44,53h20v12h-20z" />
     <path
         android:fillColor="#EF4444"
-        android:pathData="M46,54h16v8h-16z" />
+        android:pathData="M46,55h16v8h-16z" />
     <!-- Rear glass -->
     <path
         android:fillColor="#0F172A"
-        android:pathData="M45,65h18v6h-18z" />
+        android:pathData="M45,66h18v6h-18z" />
     <!-- Spoiler -->
     <path
         android:fillColor="#0F172A"
-        android:pathData="M37,74h34v5h-34z" />
+        android:pathData="M37,76h34v5h-34z" />
     <path
-        android:fillColor="#FB923C"
-        android:pathData="M39,75.5h30v2h-30z" />
+        android:fillColor="#F8FAFC"
+        android:pathData="M39,77.5h30v1.8h-30z" />
     <!-- Headlights -->
     <path
         android:fillColor="#FEF9C3"

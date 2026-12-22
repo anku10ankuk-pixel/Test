@@ -7,17 +7,29 @@ final class RoadEntities {
     static final int TYPE_VAN = 3;
     static final int TYPE_POLICE = 4;
 
-    static final int POWER_NITRO = 0;
-    static final int POWER_SHIELD = 1;
-    static final int POWER_MAGNET = 2;
+    static final int POWER_SHIELD = 0;
+    static final int POWER_MAGNET = 1;
 
     static final class TrafficCar {
         int lane;
+        int targetLane;
         float x;
         float y;
         float width;
         float height;
-        float speedFactor;
+
+        // Realistic independent road speeds (same units as playerRoadSpeed)
+        float cruiseSpeed;
+        float currentSpeed;
+        boolean oncoming; // true = drives DOWN toward player (rotated 180 deg)
+        boolean braking;  // true = brake lights glow brightly
+
+        // Turn signal & lane changing AI
+        int signalDir; // -1 left, +1 right, 0 none
+        float signalTimer;
+        float laneChangeCooldown;
+        boolean changingLane;
+
         int type;
         int bodyColor;
         int darkColor;
@@ -41,6 +53,16 @@ final class RoadEntities {
         float x;
         float y;
         float radius;
+        float phase;
+    }
+
+    static final class Gate {
+        int lane;
+        float x;
+        float y;
+        float width;
+        boolean isTimeBonus; // true = +5s checkpoint (Time Attack), false = Slalom gate
+        boolean passed;
         float phase;
     }
 
@@ -79,7 +101,7 @@ final class RoadEntities {
         float x;
         float y;
         float size;
-        int kind; // 0 = pine tree, 1 = round tree, 2 = lamp, 3 = bush
+        int kind; // 0 = pine tree, 1 = round tree, 2 = street lamp, 3 = bush, 4 = building roof
         int tint;
         boolean rightSide;
     }

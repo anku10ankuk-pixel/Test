@@ -4,7 +4,7 @@ set -euo pipefail
 # Zero-dependency Android APK build script using standard Android SDK Build-Tools.
 # Works identically locally and inside GitHub Actions.
 
-APP_NAME="${APP_NAME:-TurboLane-v1.0.0}"
+APP_NAME="${APP_NAME:-Trasa2D-v2.0.0}"
 SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/opt/android-sdk}}"
 COMPILE_SDK="${COMPILE_SDK:-35}"
 BUILD_TOOLS="${BUILD_TOOLS:-35.0.0}"

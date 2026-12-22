@@ -4,13 +4,14 @@ import android.content.Context;
 import android.content.SharedPreferences;
 
 public final class SaveData {
-    private static final String PREFS_NAME = "turbo_lane_prefs";
-    private static final String KEY_BEST_SCORE = "best_score";
+    private static final String PREFS_NAME = "trasa_2d_prefs";
+    private static final String KEY_BEST_SCORE_PREFIX = "best_score_mode_";
+    private static final String KEY_BEST_DIST_PREFIX = "best_dist_mode_";
     private static final String KEY_TOTAL_COINS = "total_coins";
-    private static final String KEY_SELECTED_CAR = "selected_car";
-    private static final String KEY_UNLOCKED_MASK = "unlocked_mask";
+    private static final String KEY_SELECTED_SKIN = "selected_skin";
+    private static final String KEY_UNLOCKED_SKINS = "unlocked_skins_mask";
+    private static final String KEY_SELECTED_MODE = "selected_mode";
     private static final String KEY_SOUND_ENABLED = "sound_enabled";
-    private static final String KEY_BEST_DISTANCE = "best_distance";
 
     private final SharedPreferences prefs;
 
@@ -18,23 +19,32 @@ public final class SaveData {
         this.prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
     }
 
-    public int getBestScore() {
-        return prefs.getInt(KEY_BEST_SCORE, 0);
+    public int getBestScore(GameMode mode) {
+        return prefs.getInt(KEY_BEST_SCORE_PREFIX + mode.id, 0);
     }
 
-    public void setBestScore(int score) {
-        if (score > getBestScore()) {
-            prefs.edit().putInt(KEY_BEST_SCORE, score).apply();
+    public void setBestScore(GameMode mode, int score) {
+        if (score > getBestScore(mode)) {
+            prefs.edit().putInt(KEY_BEST_SCORE_PREFIX + mode.id, score).apply();
         }
     }
 
-    public int getBestDistance() {
-        return prefs.getInt(KEY_BEST_DISTANCE, 0);
+    public int getGlobalBestScore() {
+        int best = 0;
+        for (GameMode mode : GameMode.values()) {
+            int s = getBestScore(mode);
+            if (s > best) best = s;
+        }
+        return best;
     }
 
-    public void setBestDistance(int meters) {
-        if (meters > getBestDistance()) {
-            prefs.edit().putInt(KEY_BEST_DISTANCE, meters).apply();
+    public int getBestDistance(GameMode mode) {
+        return prefs.getInt(KEY_BEST_DIST_PREFIX + mode.id, 0);
+    }
+
+    public void setBestDistance(GameMode mode, int meters) {
+        if (meters > getBestDistance(mode)) {
+            prefs.edit().putInt(KEY_BEST_DIST_PREFIX + mode.id, meters).apply();
         }
     }
 
@@ -49,31 +59,39 @@ public final class SaveData {
 
     public boolean spendCoins(int cost) {
         int current = getTotalCoins();
-        if (current < cost) {
-            return false;
-        }
+        if (current < cost) return false;
         prefs.edit().putInt(KEY_TOTAL_COINS, current - cost).apply();
         return true;
     }
 
-    public int getSelectedCar() {
-        return prefs.getInt(KEY_SELECTED_CAR, 0);
+    public int getSelectedSkin() {
+        int idx = prefs.getInt(KEY_SELECTED_SKIN, 0);
+        if (idx < 0 || idx >= CarSkin.SKINS.length) return 0;
+        return idx;
     }
 
-    public void setSelectedCar(int index) {
-        prefs.edit().putInt(KEY_SELECTED_CAR, index).apply();
+    public void setSelectedSkin(int index) {
+        prefs.edit().putInt(KEY_SELECTED_SKIN, index).apply();
     }
 
-    public boolean isCarUnlocked(int index) {
-        // First two cars (0 and 1) are unlocked by default.
-        int mask = prefs.getInt(KEY_UNLOCKED_MASK, 0b0011);
+    public boolean isSkinUnlocked(int index) {
+        // First two skins are unlocked by default.
+        int mask = prefs.getInt(KEY_UNLOCKED_SKINS, 0b00000011);
         return (mask & (1 << index)) != 0;
     }
 
-    public void unlockCar(int index) {
-        int mask = prefs.getInt(KEY_UNLOCKED_MASK, 0b0011);
+    public void unlockSkin(int index) {
+        int mask = prefs.getInt(KEY_UNLOCKED_SKINS, 0b00000011);
         mask |= (1 << index);
-        prefs.edit().putInt(KEY_UNLOCKED_MASK, mask).apply();
+        prefs.edit().putInt(KEY_UNLOCKED_SKINS, mask).apply();
+    }
+
+    public GameMode getSelectedMode() {
+        return GameMode.fromId(prefs.getInt(KEY_SELECTED_MODE, GameMode.CLASSIC.id));
+    }
+
+    public void setSelectedMode(GameMode mode) {
+        prefs.edit().putInt(KEY_SELECTED_MODE, mode.id).apply();
     }
 
     public boolean isSoundEnabled() {
