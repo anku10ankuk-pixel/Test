@@ -47,3 +47,39 @@ jobs:
           name: TurboLane-APK
           path: dist/*.apk
           retention-days: 30
+
+      - name: Publish GitHub Release with APK
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          APK_FILE="$(ls dist/*.apk | head -n 1)"
+          NOTES_FILE="$(mktemp)"
+          cat > "${NOTES_FILE}" <<EOF
+          ## 🏎️ Турбо Траса — Реліз ${TAG}
+
+          Повноцінна 2D аркадна гра про машини для Android (Android 7.0 – 16+).
+
+          ### 📥 Встановлення
+          1. Завантажте **TurboLane-${TAG}.apk** нижче.
+          2. Відкрийте файл на телефоні (дозвольте встановлення з невідомих джерел, якщо потрібно).
+          3. Натисніть **Встановити** та грайте!
+
+          ### 🎮 Особливості
+          - 4-смугове шосе з трафіком (седани, таксі, маслкари, фургони, поліція з мигалками)
+          - 4 машини у гаражі (2 відкриті одразу + 2 за монети)
+          - Бонуси: **Нітро (N)**, **Щит (S)**, **Магніт (M)**
+          - Комбо за близькі обгони («МАЙЖЕ!») та заповнення шкали нітро
+          - Зміна часу доби (день → захід сонця → ніч із фарами та ліхтарями)
+          - Синтезовані звукові ефекти + кнопка звуку
+          - Підписаний APK (APK Signature Scheme v2/v3)
+          EOF
+          sed -i 's/^          //' "${NOTES_FILE}"
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release upload "${TAG}" "${APK_FILE}" --clobber
+          else
+            gh release create "${TAG}" "${APK_FILE}" \
+              --title "Турбо Траса ${TAG} (Android APK)" \
+              --notes-file "${NOTES_FILE}"
+          fi
